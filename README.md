@@ -6,7 +6,7 @@
 
 ## Quick Navigation
 
-- **Interactive Image Gallery (GitHub Pages / local):** [index.html](index.html) — searchable grid of all 70 PNGs with lightbox zoom (`←`/`→`/`Esc`)
+- **Interactive Image Gallery (GitHub Pages / local):** [index.html](index.html) — searchable grid of all 74 PNGs with lightbox zoom (`←`/`→`/`Esc`)
 - **Markdown Image Index:** [evidence_pack/INDEX.md](evidence_pack/INDEX.md) — collapsible thumbnail tables grouped by stage
 - **Architecture Progression:** [0-start.png](evidence_pack/architecture/0-start.png) → [1-baseline.png](evidence_pack/architecture/1-baseline.png) → [2-revised.png](evidence_pack/architecture/2-revised.png)
 
@@ -19,16 +19,16 @@
 | **P2** Scale-Out Time | [asg-activity.png](evidence_pack/stage-3/performance/s3-loadtest-screenshots/asg-activity.png) · [asg-cpu-scaling.png](evidence_pack/stage-3/revision/s3-revision-screenshots/asg-cpu-scaling.png) · [db-target-alarm-high.png](evidence_pack/stage-3/performance/s3-loadtest-screenshots/db-target-alarm-high.png) | — | [web-tier-revised.yaml](evidence_pack/stage-3/revision/web-tier-revised.yaml) |
 | **P3** RDS CPU / Read IOPS | [db-cw-cpu-conn.png](evidence_pack/stage-3/performance/s3-loadtest-screenshots/db-cw-cpu-conn.png) · [db-cw-readiops.png](evidence_pack/stage-3/performance/s3-loadtest-screenshots/db-cw-readiops.png) | — | [revised_php/query2.php](evidence_pack/stage-1/revised_php/query2.php) |
 | **C1** Monthly Cost | [s2-baseline-aws-calc.png](evidence_pack/stage-2/cost/s2-aws-calc-screenshots/s2-baseline-aws-calc.png) · [s3-revised-aws-calc.png](evidence_pack/stage-3/cost/s3-aws-calc-screenshots/s3-revised-aws-calc.png) | [stage-2-baseline.csv](evidence_pack/stage-2/cost/s2-aws-calc/stage-2-baseline.csv) · [stage-3-revised.csv](evidence_pack/stage-3/cost/s3-aws-calc/stage-3-revised.csv) | [s2 link](evidence_pack/stage-2/cost/s2-aws-calc/pricing_calc_link.txt) · [s3 link](evidence_pack/stage-3/cost/s3-aws-calc/pricing_calc_link.txt) |
-| **K** Compliance / Hardening | [s2-baseline-audit-screenshots/](evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/) · [s3-revision-screenshots/](evidence_pack/stage-3/revision/s3-revision-screenshots/) | [gen_ai_usage.txt](evidence_pack/gen_ai_usage.txt) | [web-tier-revised.yaml](evidence_pack/stage-3/revision/web-tier-revised.yaml) |
+| **K** Compliance / Hardening | [s2-baseline-audit-screenshots/](evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/) · [s3 compliance/](evidence_pack/stage-3/compliance/) · [s3-revision-screenshots/](evidence_pack/stage-3/revision/s3-revision-screenshots/) | [gen_ai_usage.txt](evidence_pack/gen_ai_usage.txt) | [web-tier-revised.yaml](evidence_pack/stage-3/revision/web-tier-revised.yaml) |
 
 ## Repository Structure
 
 ```text
 .
-├── index.html                             # Interactive GitHub Pages evidence gallery (all 70 PNGs)
+├── index.html                             # Interactive GitHub Pages evidence gallery (all 74 PNGs)
 ├── README.md                              # Reproducible deployment & verification guide
 └── evidence_pack/
-    ├── INDEX.md                           # Collapsible markdown gallery of all 70 PNGs
+    ├── INDEX.md                           # Collapsible markdown gallery of all 74 PNGs
     ├── gen_ai_usage.txt                   # Generative AI usage declaration
     ├── architecture/                      # 0-start.png, 1-baseline.png, 2-revised.png
     ├── stage-1/
@@ -45,6 +45,7 @@
     │       ├── s2-loadtest-screenshots/
     │       └── s2_raw_results/            # Raw POST /query2.php baseline k6 results
     └── stage-3/                           # Revised architecture & re-measurements
+        ├── compliance/                    # RDS event & backup/PITR screenshots
         ├── cost/
         │   ├── s3-aws-calc/               # Pricing Calculator link, CSV, JSON, PDF
         │   └── s3-aws-calc-screenshots/

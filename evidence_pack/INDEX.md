@@ -1,6 +1,6 @@
 # Evidence Pack Image Index
 
-Visual index of all **70 PNG** diagrams and screenshots in `evidence_pack/`. For an interactive searchable gallery with lightbox zoom, open [index.html](../index.html) (or GitHub Pages).
+Visual index of all **74 PNG** diagrams and screenshots in `evidence_pack/`. For an interactive searchable gallery with lightbox zoom, open [index.html](../index.html) (or GitHub Pages).
 
 Back to: [README.md](../README.md) · [Final Project Report](../22001515_How_MAC5013_FinalProject.md)
 
@@ -71,6 +71,18 @@ Back to: [README.md](../README.md) · [Final Project Report](../22001515_How_MAC
 | [`s2-baseline-metrics-s3.png`](stage-2/performance/s2-loadtest-screenshots/s2-baseline-metrics-s3.png) | <img src="stage-2/performance/s2-loadtest-screenshots/s2-baseline-metrics-s3.png" width="260" /> |
 | [`s2-load-generator.png`](stage-2/performance/s2-loadtest-screenshots/s2-load-generator.png) | <img src="stage-2/performance/s2-loadtest-screenshots/s2-load-generator.png" width="260" /> |
 | [`s2-loadtest-cmd.png`](stage-2/performance/s2-loadtest-screenshots/s2-loadtest-cmd.png) | <img src="stage-2/performance/s2-loadtest-screenshots/s2-loadtest-cmd.png" width="260" /> |
+
+</details>
+
+<details>
+<summary><strong>Stage 3 — Revised Compliance (RDS Events &amp; Backups) (4)</strong></summary>
+
+| File | Preview |
+| --- | --- |
+| [`db-event.png`](stage-3/compliance/db-event.png) | <img src="stage-3/compliance/db-event.png" width="260" /> |
+| [`db-pitr-event.png`](stage-3/compliance/db-pitr-event.png) | <img src="stage-3/compliance/db-pitr-event.png" width="260" /> |
+| [`db-restored-event.png`](stage-3/compliance/db-restored-event.png) | <img src="stage-3/compliance/db-restored-event.png" width="260" /> |
+| [`db-snapshot-event.png`](stage-3/compliance/db-snapshot-event.png) | <img src="stage-3/compliance/db-snapshot-event.png" width="260" /> |
 
 </details>
 
