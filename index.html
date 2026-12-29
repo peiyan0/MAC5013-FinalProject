@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAC5013 Evidence Pack Gallery</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --danger: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .meta a:hover { text-decoration: underline; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type="search"] {
+      flex: 1 1 240px;
+      max-width: 380px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input[type="search"]:focus {
+      border-color: var(--accent);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .count-bar {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+    section {
+      margin-bottom: 32px;
+    }
+    section h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    section h2 span {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.82rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .thumb-wrap {
+      aspect-ratio: 16 / 10;
+      background: #010409;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .filename {
+      font-size: 0.82rem;
+      font-weight: 500;
+      word-break: break-word;
+    }
+    .badge-failed {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 5px;
+      font-size: 0.68rem;
+      border-radius: 4px;
+      background: rgba(248, 81, 73, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(248, 81, 73, 0.4);
+      vertical-align: middle;
+    }
+    .card-links {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .card-links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .card-links a:hover { text-decoration: underline; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(1, 4, 9, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #0d1117;
+    }
+    .lb-bar {
+      width: min(95vw, 1200px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+    .lb-bar a { color: var(--accent); text-decoration: none; }
+    .lb-bar a:hover { text-decoration: underline; }
+    .lb-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .lb-btn:hover { border-color: var(--accent); }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 48px 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>MAC5013 Final Project — Evidence Pack Gallery</h1>
+        <div class="meta">
+          70 PNG screenshots &amp; diagrams · How Pei Yan (<code>22001515</code>) ·
+          <a href="README.md">README.md</a> ·
+          <a href="evidence_pack/INDEX.md">INDEX.md</a> ·
+          <a href="22001515_How_MAC5013_FinalProject.md">Final Report</a>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <input type="search" id="search" placeholder="Filter by filename or folder (e.g. alb, iam, failed, cw, s3)..." />
+      <div class="filters" id="filters"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="count-bar" id="countBar"></div>
+    <div id="gallery"></div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-btn lb-close" id="lbClose" title="Close (Esc)">✕ Close</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-bar">
+      <button class="lb-btn" id="lbPrev" title="Previous (←)">← Prev</button>
+      <div>
+        <span id="lbCaption"></span> ·
+        <a id="lbRaw" href="" target="_blank" rel="noopener">Open raw</a>
+      </div>
+      <button class="lb-btn" id="lbNext" title="Next (→)">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const GROUPS = [
+      {
+        id: "architecture",
+        title: "Architecture Diagrams",
+        files: [
+          "evidence_pack/architecture/0-start.png",
+          "evidence_pack/architecture/1-baseline.png",
+          "evidence_pack/architecture/2-revised.png"
+        ]
+      },
+      {
+        id: "stage-1",
+        title: "Stage 1 — Capstone Submission & App Assets",
+        files: [
+          "evidence_pack/stage-1/capstone-submission.png",
+        ]
+      },
+      {
+        id: "s2-compliance",
+        title: "Stage 2 — Baseline Compliance Audit",
+        files: [
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/alb-forward-tg-http80.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/alb-logging-disabled.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/alb-no-integration.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/alb-sg.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/cloud-trail-unavailable.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/db-auto-backup-disabled.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/db-encryption-enabled.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/db-sg.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/db-sg-no-public-accessible.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/db-us-east-1b.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/ec2-1-private-ip-asg.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/ec2-2-private-ip-asg.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/ec2-ebs-unencrypted.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/ec2-web-sg.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/iam-amazon-ssm-managed-instance-core.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/iam-permissions.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/iam-policies.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/iam-read-only-access.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/secrets-rds-db.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/secrets-rds-db-rotation-enabled.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/web-acl-empty.png",
+          "evidence_pack/stage-2/compliance/s2-baseline-audit-screenshots/web-sg.png"
+        ]
+      },
+      {
+        id: "s2-cost",
+        title: "Stage 2 — Baseline Cost",
+        files: [
+          "evidence_pack/stage-2/cost/s2-aws-calc-screenshots/s2-baseline-aws-calc.png"
+        ]
+      },
+      {
+        id: "s2-performance",
+        title: "Stage 2 — Baseline Load Test",
+        files: [
+          "evidence_pack/stage-2/performance/s2-loadtest-screenshots/s2-baseline-metrics-s3.png",
+          "evidence_pack/stage-2/performance/s2-loadtest-screenshots/s2-load-generator.png",
+          "evidence_pack/stage-2/performance/s2-loadtest-screenshots/s2-loadtest-cmd.png"
+        ]
+      },
+      {
+        id: "s3-cost",
+        title: "Stage 3 — Revised Cost",
+        files: [
+          "evidence_pack/stage-3/cost/s3-aws-calc-screenshots/s3-revised-aws-calc.png"
+        ]
+      },
+      {
+        id: "s3-performance",
+        title: "Stage 3 — Revised Load Test & RDS Metrics",
+        files: [
+          "evidence_pack/stage-3/performance/s3-loadtest-screenshots/asg-activity.png",
+          "evidence_pack/stage-3/performance/s3-loadtest-screenshots/db-cw-cpu-conn.png",
+          "evidence_pack/stage-3/performance/s3-loadtest-screenshots/db-cw-readiops.png",
+          "evidence_pack/stage-3/performance/s3-loadtest-screenshots/db-target-alarm-high.png",
+          "evidence_pack/stage-3/performance/s3-loadtest-screenshots/db-target-alarm-low.png",
+          "evidence_pack/stage-3/performance/s3-loadtest-screenshots/s3-loadtest-cmd.png",
+          "evidence_pack/stage-3/performance/s3-loadtest-screenshots/s3-loadtest-generator.png",
+          "evidence_pack/stage-3/performance/s3-loadtest-screenshots/s3-loadtest-output.png"
+        ]
+      },
+      {
+        id: "s3-revision",
+        title: "Stage 3 — Revision & Security Hardening",
+        files: [
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/alb-access-logs-s3.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/ami-baseline.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/asg-cpu-scaling.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/asg-healthy.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/aws-kms.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/cf-complete.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/cf-output.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/cf-param.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/cf-resources.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/cf-table.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/cloud-front-failed-distribution.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/cloud-front-failed-web-acl.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/cloud-trail-failed.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/db-auto-backup-enabled-7.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/db-restore-pit-failed.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/db-restore-snapshot-failed.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/db-snapshot-creation.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/encrypted-ebs.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/final-resource-tagging.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/iam-failed-policy-modification.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/iam-modified-policy-secret-access.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/iam-remove-policies-failed.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/s3-access-log-test-file.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/s3-block-all.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/s3-expire-logs-365.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/s3-policies.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/tag-editor-failed.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/tg-healthy.png",
+          "evidence_pack/stage-3/revision/s3-revision-screenshots/web-acl-failed.png"
+        ]
+      }
+    ];
+
+    const filtersEl = document.getElementById("filters");
+    const galleryEl = document.getElementById("gallery");
+    const countBarEl = document.getElementById("countBar");
+    const searchEl = document.getElementById("search");
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCaption = document.getElementById("lbCaption");
+    const lbRaw = document.getElementById("lbRaw");
+
+    let activeGroup = "all";
+    let visibleFiles = [];
+    let currentIndex = -1;
+
+    function baseName(path) {
+      return path.split("/").pop();
+    }
+
+    function dirName(path) {
+      return path.substring(0, path.lastIndexOf("/"));
+    }
+
+    function renderFilters() {
+      const chips = [{ id: "all", label: "All" }].concat(
+        GROUPS.map(g => ({ id: g.id, label: `${g.title.split("—")[0].trim()} (${g.files.length})` }))
+      );
+      filtersEl.innerHTML = "";
+      chips.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "chip" + (c.id === activeGroup ? " active" : "");
+        btn.textContent = c.label;
+        btn.onclick = () => {
+          activeGroup = c.id;
+          renderFilters();
+          renderGallery();
+        };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderGallery() {
+      const q = searchEl.value.trim().toLowerCase();
+      galleryEl.innerHTML = "";
+      visibleFiles = [];
+
+      const totalAll = GROUPS.reduce((acc, g) => acc + g.files.length, 0);
+
+      GROUPS.forEach(group => {
+        if (activeGroup !== "all" && group.id !== activeGroup) return;
+        const matched = group.files.filter(f => !q || f.toLowerCase().includes(q));
+        if (!matched.length) return;
+
+        const section = document.createElement("section");
+        const h2 = document.createElement("h2");
+        h2.innerHTML = `${group.title} <span>${matched.length} image${matched.length === 1 ? "" : "s"}</span>`;
+        section.appendChild(h2);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        matched.forEach(file => {
+          const idx = visibleFiles.length;
+          visibleFiles.push(file);
+
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const wrap = document.createElement("div");
+          wrap.className = "thumb-wrap";
+          wrap.onclick = () => openLightbox(idx);
+
+          const img = document.createElement("img");
+          img.src = file;
+          img.alt = baseName(file);
+          img.loading = "lazy";
+          wrap.appendChild(img);
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+
+          const name = document.createElement("div");
+          name.className = "filename";
+          const bn = baseName(file);
+          name.textContent = bn;
+          if (bn.toLowerCase().includes("failed")) {
+            const badge = document.createElement("span");
+            badge.className = "badge-failed";
+            badge.textContent = "failed";
+            name.appendChild(badge);
+          }
+
+          const links = document.createElement("div");
+          links.className = "card-links";
+          links.innerHTML = `<a href="${file}" target="_blank" rel="noopener">raw</a> · <a href="${dirName(file)}/" target="_blank" rel="noopener">folder</a>`;
+
+          body.appendChild(name);
+          body.appendChild(links);
+          card.appendChild(wrap);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        galleryEl.appendChild(section);
+      });
+
+      if (!visibleFiles.length) {
+        galleryEl.innerHTML = `<div class="empty">No images match "<strong>${searchEl.value}</strong>".</div>`;
+      }
+      countBarEl.textContent = `Showing ${visibleFiles.length} of ${totalAll} images`;
+    }
+
+    function openLightbox(idx) {
+      if (idx < 0 || idx >= visibleFiles.length) return;
+      currentIndex = idx;
+      const file = visibleFiles[idx];
+      lbImg.src = file;
+      lbImg.alt = baseName(file);
+      lbCaption.textContent = `${baseName(file)} (${idx + 1}/${visibleFiles.length})`;
+      lbRaw.href = file;
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+      lbImg.src = "";
+      currentIndex = -1;
+    }
+
+    document.getElementById("lbClose").onclick = closeLightbox;
+    document.getElementById("lbPrev").onclick = () => openLightbox((currentIndex - 1 + visibleFiles.length) % visibleFiles.length);
+    document.getElementById("lbNext").onclick = () => openLightbox((currentIndex + 1) % visibleFiles.length);
+    lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") openLightbox((currentIndex - 1 + visibleFiles.length) % visibleFiles.length);
+      else if (e.key === "ArrowRight") openLightbox((currentIndex + 1) % visibleFiles.length);
+    });
+
+    searchEl.addEventListener("input", renderGallery);
+
+    renderFilters();
+    renderGallery();
+  </script>
+</body>
+</html>

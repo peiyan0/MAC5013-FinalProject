@@ -1,0 +1,13 @@
+## Generative AI Usage Declaration
+
+- **Tools Used:** Gemini (conversational AI assistant)
+- **How AI Was Used:**
+  - Reviewing project progress against the brief and rubric criteria.
+  - Structuring report sections, audit tables, and drafting placeholder/starter text for review.
+  - Checking basic formatting and consistency across provided notes.
+- **What Was NOT AI-Generated / Verified by Student:**
+  - All AWS infrastructure deployment, autograder submission (35/35), security group rules, and console screenshots.
+  - All k6 load-test execution (`baseline_test.js`), raw output files (`summary_baseline.json`, CSV), and latency/error measurements.
+  - All AWS Pricing Calculator estimates and actual lab spend tracking.
+  - Final CloudFormation template validation, live restore timing (K6), and viva explanations.
+- **Verification Statement:** All numerical measurements originate from my own test runs and AWS console/calculator outputs. I take full responsibility for—and can explain without notes—every template line, IAM/security policy, trade-off, and claim submitted.

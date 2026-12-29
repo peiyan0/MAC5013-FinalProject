@@ -1,0 +1,103 @@
+{
+	"Name": "Stage 2- baseline",
+	"Total Cost": {
+		"monthly": "88.95",
+		"upfront": "0.00",
+		"12 months": "1067.40"
+	},
+	"Metadata": {
+		"Currency": "USD",
+		"Locale": "en_US",
+		"Created On": "12/14/2026",
+		"Legal Disclaimer": "AWS Pricing Calculator provides only an estimate of your AWS fees and doesn't include any taxes that might apply. Your actual fees depend on a variety of factors, including your actual usage of AWS services.",
+		"Share Url": "https://calculator.aws/#/estimate?id=0dcf175f06f97b75171d4fa2f0c4fd8d439dff48"
+	},
+	"Groups": {
+		"Services": [
+			{
+				"Service Name": "Amazon RDS for MySQL",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "14.71",
+					"upfront": "0.00",
+					"12 months": "176.52"
+				},
+				"Properties": {
+					"Storage amount": "20 GB",
+					"Storage for each RDS instance": "General Purpose SSD (gp3)",
+					"Nodes": "1",
+					"Instance type": "db.t3.micro",
+					"Utilization (On-Demand only)": "100 %Utilized/Month",
+					"Deployment option": "Single-AZ",
+					"Pricing strategy": "OnDemand"
+				}
+			},
+			{
+				"Service Name": "Amazon EC2 ",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "18.22",
+					"upfront": "0.00",
+					"12 months": "218.59"
+				},
+				"Properties": {
+					"Tenancy": "Shared Instances",
+					"Operating system": "Linux",
+					"Workload": "Consistent, Number of instances: 2",
+					"Advance EC2 instance": "t2.micro",
+					"Pricing strategy": "On-Demand Utilization: 730 Hours/Month",
+					"Enable monitoring": "disabled",
+					"EBS Storage amount": "8 GB",
+					"DT Inbound: Not selected": "0 TB per month",
+					"DT Outbound: Not selected": "0 TB per month",
+					"DT Intra-Region:": "0 TB per month"
+				}
+			},
+			{
+				"Service Name": "Application Load Balancer",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "22.27",
+					"upfront": "0.00",
+					"12 months": "267.24"
+				},
+				"Properties": {
+					"Number of Application Load Balancers": "1"
+				}
+			},
+			{
+				"Service Name": "Network Address Translation (NAT) Gateway",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "33.30",
+					"upfront": "0.00",
+					"12 months": "399.60"
+				},
+				"Properties": {
+					"Number of Regional NAT Gateways": "5",
+					"Number of Availability Zones Regional NAT Gateways is active in": "3",
+					"Number of NAT Gateways": "1"
+				}
+			},
+			{
+				"Service Name": "AWS Secrets Manager",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "0.45",
+					"upfront": "0.00",
+					"12 months": "5.40"
+				},
+				"Properties": {
+					"Number of secrets": "1",
+					"Average duration of each secret": "30 days",
+					"Number of API calls": "10000 per month"
+				}
+			}
+		]
+	}
+}

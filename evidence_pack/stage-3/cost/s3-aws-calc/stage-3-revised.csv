@@ -1,0 +1,25 @@
+﻿Estimate summary
+Upfront cost,Monthly cost,Total 12 months cost,Currency
+0,120.65000000000002,1447.80,USD
+,,* Includes upfront cost
+
+
+Detailed Estimate
+Group hierarchy,Region,Description,Service,Upfront,Monthly,First 12 months total,Currency,Status,Configuration summary
+Stage 3 - revised,US East (N. Virginia),,Amazon RDS for MySQL,0,14.71,176.52,USD,,"Storage amount (20 GB), Storage for each RDS instance (General Purpose SSD (gp3)), Nodes (1), Instance type (db.t3.micro), Utilization (On-Demand only) (100 %Utilized/Month), Deployment option (Single-AZ), Pricing strategy (OnDemand)"
+Stage 3 - revised,US East (N. Virginia),,Amazon EC2 ,0,35.848,430.18,USD,,"Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 2), Advance EC2 instance (t3.small), Pricing strategy (On-Demand Utilization: 730 Hours/Month), Enable monitoring (enabled), EBS Storage amount (8 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+Stage 3 - revised,US East (N. Virginia),,Application Load Balancer,0,22.27,267.24,USD,,Number of Application Load Balancers (1)
+Stage 3 - revised,US East (N. Virginia),,Public IPv4 Address,0,3.65,43.80,USD,,Number of In-use public IPv4 addresses (1)
+Stage 3 - revised,US East (N. Virginia),,Network Address Translation (NAT) Gateway,0,33.3,399.60,USD,,"Number of Regional NAT Gateways (5), Number of Availability Zones Regional NAT Gateways is active in (3), Number of NAT Gateways (1)"
+Stage 3 - revised,US East (N. Virginia),,AWS Secrets Manager,0,0.45,5.40,USD,,"Number of secrets (1), Average duration of each secret (30 days), Number of API calls (10000 per month)"
+Stage 3 - revised,US East (N. Virginia),,S3 Standard,0,0.22,2.64,USD,,"S3 Standard storage (5 GB per month), PUT, COPY, POST, LIST requests to S3 Standard (20000), GET, SELECT, and all other requests from S3 Standard (1000)"
+Stage 3 - revised,US East (N. Virginia),,Data Transfer,0,0,0.00,USD,,
+Stage 3 - revised,US East (N. Virginia),,Amazon CloudWatch,0,0.2,2.40,USD,,"Number of mobile OTEL events and spans or spans per visit (70), Mobile sampling rate (1), Number of Metrics (includes detailed and custom metrics) (), Number of Standard Resolution Alarm Metrics (2)"
+Stage 3 - revised,US East (N. Virginia),,Amazon CloudFront,0,0,0.00,USD,,
+Stage 3 - revised,US East (N. Virginia),,AWS CloudTrail,0,0,0.00,USD,,"Management events units (millions), Management event trails (1), Read management trails (1), Data events units (millions), S3 trails (1), Lambda trails (1), Network activity events units (millions), Network activity event trails (1), Insight events units (millions), Number of trails and/or event data stores where Insights events are enabled (1)"
+Stage 3 - revised,US East (N. Virginia),,AWS Web Application Firewall (WAF),0,10,120.00,USD,,"Number of Web Access Control Lists (Web ACLs) utilized (1 per month), Number of Rules added per Web ACL (2 per month)"
+
+
+
+Acknowledgement
+"* AWS Pricing Calculator provides only an estimate of your AWS fees and doesn't include any taxes that might apply. Your actual fees depend on a variety of factors, including your actual usage of AWS services."

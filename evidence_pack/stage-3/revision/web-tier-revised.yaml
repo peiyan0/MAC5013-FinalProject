@@ -1,0 +1,225 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  MAC5013 Stage 3 Revised Web Tier - Launches KMS-encrypted Amazon Linux 2023 EC2 instances
+  in private subnets behind the existing ALB Target Group with CPU target-tracking Auto Scaling
+  and mandatory Project, Owner, and Environment tags (Satisfies CFN, K1, P2, C4).
+
+Parameters:
+  ProjectTag:
+    Type: String
+    Default: MAC5013-Countries-Portal
+    Description: Mandatory Project tag value (C4).
+
+  OwnerTag:
+    Type: String
+    Default: HowPeiYan-22001515
+    Description: Mandatory Owner tag value (C4).
+
+  EnvironmentTag:
+    Type: String
+    Default: Production
+    AllowedValues:
+      - Production
+      - Staging
+      - Development
+    Description: Mandatory Environment tag value (C4).
+
+  AmiId:
+    Type: AWS::EC2::Image::Id
+    Default: ami-09a16c54eb3a47793
+    Description: >
+      AMI ID for web servers. Replace with your custom Golden AMI (created from a working
+      baseline ExampleAPP instance) OR keep the AL2023 baseline AMI and paste your PHP setup
+      script into UserData below.
+
+  InstanceType:
+    Type: String
+    Default: t3.small
+    AllowedValues:
+      - t2.micro
+      - t3.micro
+      - t3.small
+    Description: EC2 instance type for the web tier.
+
+  PrivateSubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Default: subnet-0fb4f46a57507b423,subnet-0bda1c74f3a8d88f0
+    Description: Private Subnets 1 and 2 across us-east-1a and us-east-1b.
+
+  WebSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Default: sg-0d335d921c7e048d9
+    Description: Existing Web-SG (Inventory-App) permitting HTTP/HTTPS only from ALB-SG.
+
+  InstanceProfileName:
+    Type: String
+    Default: Inventory-App-Role
+    Description: Existing IAM instance profile for SSM Session Manager and Secrets Manager access.
+
+  TargetGroupArn:
+    Type: String
+    Description: >
+      Full ARN of the existing ALB Target Group (countries-tg).
+      Copy from EC2 -> Target Groups -> countries-tg -> Details.
+
+  MinSize:
+    Type: Number
+    Default: 2
+    MinValue: 1
+    Description: Minimum number of healthy web instances across AZs.
+
+  DesiredCapacity:
+    Type: Number
+    Default: 2
+    MinValue: 1
+    Description: Initial desired capacity.
+
+  MaxSize:
+    Type: Number
+    Default: 4
+    MinValue: 2
+    Description: Maximum number of instances during peak load (N = 90 users).
+
+  TargetCpuUtilization:
+    Type: Number
+    Default: 50
+    MinValue: 20
+    MaxValue: 85
+    Description: Target average CPU utilization (%) for Auto Scaling target tracking (P2).
+
+Resources:
+  WebTierLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateName: !Sub '${ProjectTag}-WebTier-LT'
+      TagSpecifications:
+        - ResourceType: launch-template
+          Tags:
+            - Key: Name
+              Value: !Sub '${ProjectTag}-WebTier-LT'
+            - Key: Project
+              Value: !Ref ProjectTag
+            - Key: Owner
+              Value: !Ref OwnerTag
+            - Key: Environment
+              Value: !Ref EnvironmentTag
+      LaunchTemplateData:
+        ImageId: !Ref AmiId
+        InstanceType: !Ref InstanceType
+        IamInstanceProfile:
+          Name: !Ref InstanceProfileName
+        SecurityGroupIds:
+          - !Ref WebSecurityGroupId
+        # Enforce IMDSv2 to preserve baseline security posture
+        MetadataOptions:
+          HttpEndpoint: enabled
+          HttpTokens: required
+          HttpPutResponseHopLimit: 1
+        # 1-minute detailed monitoring helps P2 trigger scale-out within the 5-minute SLA
+        Monitoring:
+          Enabled: true
+        # K1 Compliance: KMS-encrypted root EBS volume (uses AWS-managed alias/aws/ebs key)
+        BlockDeviceMappings:
+          - DeviceName: /dev/xvda
+            Ebs:
+              VolumeSize: 8
+              VolumeType: gp3
+              Encrypted: true
+              DeleteOnTermination: true
+        # If using a Golden AMI baked from your working baseline instance, this ensures Apache starts.
+        # If using the stock AL2023 AMI, paste your baseline Launch Template UserData script here.
+        UserData:
+          Fn::Base64: |
+            #!/bin/bash
+            dnf install -y php-pecl-apcu || true
+            if [ -f /etc/php-fpm.d/www.conf ]; then
+              sed -i 's/^pm.max_children = .*/pm.max_children = 30/' /etc/php-fpm.d/www.conf
+              sed -i 's/^pm.start_servers = .*/pm.start_servers = 8/' /etc/php-fpm.d/www.conf
+              sed -i 's/^pm.min_spare_servers = .*/pm.min_spare_servers = 5/' /etc/php-fpm.d/www.conf
+              sed -i 's/^pm.max_spare_servers = .*/pm.max_spare_servers = 15/' /etc/php-fpm.d/www.conf
+            fi
+            systemctl enable --now httpd php-fpm || true
+            systemctl restart httpd php-fpm || true
+            curl -s -X POST -d "selection=Q3" http://localhost/query2.php > /dev/null || true
+        # C4 Compliance: Tag both EC2 instances and attached EBS volumes at launch
+        TagSpecifications:
+          - ResourceType: instance
+            Tags:
+              - Key: Name
+                Value: !Sub '${ProjectTag}-WebServer'
+              - Key: Project
+                Value: !Ref ProjectTag
+              - Key: Owner
+                Value: !Ref OwnerTag
+              - Key: Environment
+                Value: !Ref EnvironmentTag
+          - ResourceType: volume
+            Tags:
+              - Key: Name
+                Value: !Sub '${ProjectTag}-WebServer-RootVol'
+              - Key: Project
+                Value: !Ref ProjectTag
+              - Key: Owner
+                Value: !Ref OwnerTag
+              - Key: Environment
+                Value: !Ref EnvironmentTag
+
+  WebTierAutoScalingGroup:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      AutoScalingGroupName: !Sub '${ProjectTag}-WebTier-ASG'
+      VPCZoneIdentifier: !Ref PrivateSubnetIds
+      LaunchTemplate:
+        LaunchTemplateId: !Ref WebTierLaunchTemplate
+        Version: !GetAtt WebTierLaunchTemplate.LatestVersionNumber
+      MinSize: !Ref MinSize
+      MaxSize: !Ref MaxSize
+      DesiredCapacity: !Ref DesiredCapacity
+      TargetGroupARNs:
+        - !Ref TargetGroupArn
+      HealthCheckType: ELB
+      HealthCheckGracePeriod: 300
+      MetricsCollection:
+        - Granularity: 1Minute
+      Tags:
+        - Key: Name
+          Value: !Sub '${ProjectTag}-WebServer'
+          PropagateAtLaunch: true
+        - Key: Project
+          Value: !Ref ProjectTag
+          PropagateAtLaunch: true
+        - Key: Owner
+          Value: !Ref OwnerTag
+          PropagateAtLaunch: true
+        - Key: Environment
+          Value: !Ref EnvironmentTag
+          PropagateAtLaunch: true
+
+  WebTierCpuScalingPolicy:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName: !Ref WebTierAutoScalingGroup
+      PolicyType: TargetTrackingScaling
+      EstimatedInstanceWarmup: 120
+      TargetTrackingConfiguration:
+        PredefinedMetricSpecification:
+          PredefinedMetricType: ASGAverageCPUUtilization
+        TargetValue: !Ref TargetCpuUtilization
+        DisableScaleIn: false
+
+Outputs:
+  LaunchTemplateId:
+    Description: ID of the revised KMS-encrypted Web Tier Launch Template.
+    Value: !Ref WebTierLaunchTemplate
+
+  LaunchTemplateVersion:
+    Description: Latest version number of the Launch Template.
+    Value: !GetAtt WebTierLaunchTemplate.LatestVersionNumber
+
+  AutoScalingGroupName:
+    Description: Name of the revised Web Tier Auto Scaling Group.
+    Value: !Ref WebTierAutoScalingGroup
+
+  CpuScalingPolicyArn:
+    Description: ARN of the Target Tracking CPU Scaling Policy.
+    Value: !Ref WebTierCpuScalingPolicy

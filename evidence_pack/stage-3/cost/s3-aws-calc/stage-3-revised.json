@@ -1,0 +1,204 @@
+{
+	"Name": "Stage 3 - revised",
+	"Total Cost": {
+		"monthly": "120.65",
+		"upfront": "0.00",
+		"12 months": "1447.80"
+	},
+	"Metadata": {
+		"Currency": "USD",
+		"Locale": "en_US",
+		"Created On": "12/29/2026",
+		"Legal Disclaimer": "AWS Pricing Calculator provides only an estimate of your AWS fees and doesn't include any taxes that might apply. Your actual fees depend on a variety of factors, including your actual usage of AWS services.",
+		"Share Url": "https://calculator.aws/#/estimate?id=6446875897231e3ef65e887dfc1e1e685b946e9b"
+	},
+	"Groups": {
+		"Services": [
+			{
+				"Service Name": "Amazon RDS for MySQL",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "14.71",
+					"upfront": "0.00",
+					"12 months": "176.52"
+				},
+				"Properties": {
+					"Storage amount": "20 GB",
+					"Storage for each RDS instance": "General Purpose SSD (gp3)",
+					"Nodes": "1",
+					"Instance type": "db.t3.micro",
+					"Utilization (On-Demand only)": "100 %Utilized/Month",
+					"Deployment option": "Single-AZ",
+					"Pricing strategy": "OnDemand"
+				}
+			},
+			{
+				"Service Name": "Amazon EC2 ",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "35.85",
+					"upfront": "0.00",
+					"12 months": "430.18"
+				},
+				"Properties": {
+					"Tenancy": "Shared Instances",
+					"Operating system": "Linux",
+					"Workload": "Consistent, Number of instances: 2",
+					"Advance EC2 instance": "t3.small",
+					"Pricing strategy": "On-Demand Utilization: 730 Hours/Month",
+					"Enable monitoring": "enabled",
+					"EBS Storage amount": "8 GB",
+					"DT Inbound: Not selected": "0 TB per month",
+					"DT Outbound: Not selected": "0 TB per month",
+					"DT Intra-Region:": "0 TB per month"
+				}
+			},
+			{
+				"Service Name": "Application Load Balancer",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "22.27",
+					"upfront": "0.00",
+					"12 months": "267.24"
+				},
+				"Properties": {
+					"Number of Application Load Balancers": "1"
+				}
+			},
+			{
+				"Service Name": "Public IPv4 Address",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "3.65",
+					"upfront": "0.00",
+					"12 months": "43.80"
+				},
+				"Properties": {
+					"Number of In-use public IPv4 addresses": "1"
+				}
+			},
+			{
+				"Service Name": "Network Address Translation (NAT) Gateway",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "33.30",
+					"upfront": "0.00",
+					"12 months": "399.60"
+				},
+				"Properties": {
+					"Number of Regional NAT Gateways": "5",
+					"Number of Availability Zones Regional NAT Gateways is active in": "3",
+					"Number of NAT Gateways": "1"
+				}
+			},
+			{
+				"Service Name": "AWS Secrets Manager",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "0.45",
+					"upfront": "0.00",
+					"12 months": "5.40"
+				},
+				"Properties": {
+					"Number of secrets": "1",
+					"Average duration of each secret": "30 days",
+					"Number of API calls": "10000 per month"
+				}
+			},
+			{
+				"Service Name": "S3 Standard",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "0.22",
+					"upfront": "0.00",
+					"12 months": "2.64"
+				},
+				"Properties": {
+					"S3 Standard storage": "5 GB per month",
+					"PUT, COPY, POST, LIST requests to S3 Standard": "20000",
+					"GET, SELECT, and all other requests from S3 Standard": "1000"
+				}
+			},
+			{
+				"Service Name": "Data Transfer",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "0.00",
+					"upfront": "0.00",
+					"12 months": "0.00"
+				},
+				"Properties": {}
+			},
+			{
+				"Service Name": "Amazon CloudWatch",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "0.20",
+					"upfront": "0.00",
+					"12 months": "2.40"
+				},
+				"Properties": {
+					"Number of mobile OTEL events and spans or spans per visit": "70",
+					"Mobile sampling rate": "1",
+					"Number of Standard Resolution Alarm Metrics": "2"
+				}
+			},
+			{
+				"Service Name": "Amazon CloudFront",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "0.00",
+					"upfront": "0.00",
+					"12 months": "0.00"
+				},
+				"Properties": {}
+			},
+			{
+				"Service Name": "AWS CloudTrail",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "0.00",
+					"upfront": "0.00",
+					"12 months": "0.00"
+				},
+				"Properties": {
+					"Management events units": "millions",
+					"Management event trails": "1",
+					"Read management trails": "1",
+					"Data events units": "millions",
+					"S3 trails": "1",
+					"Lambda trails": "1",
+					"Network activity events units": "millions",
+					"Network activity event trails": "1",
+					"Insight events units": "millions",
+					"Number of trails and/or event data stores where Insights events are enabled": "1"
+				}
+			},
+			{
+				"Service Name": "AWS Web Application Firewall (WAF)",
+				"Region": "US East (N. Virginia)",
+				"Status": "",
+				"Service Cost": {
+					"monthly": "10.00",
+					"upfront": "0.00",
+					"12 months": "120.00"
+				},
+				"Properties": {
+					"Number of Web Access Control Lists (Web ACLs) utilized": "1 per month",
+					"Number of Rules added per Web ACL": "2 per month"
+				}
+			}
+		]
+	}
+}
