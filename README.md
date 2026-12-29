@@ -8,7 +8,6 @@
 
 - **Interactive Image Gallery (GitHub Pages / local):** [index.html](index.html) — searchable grid of all 70 PNGs with lightbox zoom (`←`/`→`/`Esc`)
 - **Markdown Image Index:** [evidence_pack/INDEX.md](evidence_pack/INDEX.md) — collapsible thumbnail tables grouped by stage
-- **Final Report:** [22001515_How_MAC5013_FinalProject.md](22001515_How_MAC5013_FinalProject.md)
 - **Architecture Progression:** [0-start.png](evidence_pack/architecture/0-start.png) → [1-baseline.png](evidence_pack/architecture/1-baseline.png) → [2-revised.png](evidence_pack/architecture/2-revised.png)
 
 ## Requirement / Evidence Jump Table
@@ -26,7 +25,6 @@
 
 ```text
 .
-├── 22001515_How_MAC5013_FinalProject.md   # Consolidated final project report
 ├── index.html                             # Interactive GitHub Pages evidence gallery (all 70 PNGs)
 ├── README.md                              # Reproducible deployment & verification guide
 └── evidence_pack/
